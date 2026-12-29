@@ -32,7 +32,7 @@ namespace Samhammer.Logging.Logstash
                 $"{url}/{index}",
                 50 * ByteSize.MB,
                 batchFormatter: new ArrayBatchFormatter(),
-                textFormatter: new ElasticsearchJsonFormatter(),
+                textFormatter: new ExceptionAsObjectJsonFormatter(renderMessage: true),
                 httpClient: new BasicAuthenticatedHttpClient(username, password));
         }
 
